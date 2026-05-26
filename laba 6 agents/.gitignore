@@ -1,0 +1,20 @@
+# API ключі — ніколи не комітити!
+.env
+*/.env
+
+# Віртуальні середовища
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Poetry
+# poetry.lock — комітити потрібно! (забезпечує відтворення середовища)
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

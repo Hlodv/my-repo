@@ -1,0 +1,43 @@
+# Змінні середовища та секрети
+.env
+.env.*
+!.env.example
+
+# Pipenv
+Pipfile.lock
+
+# Poetry
+poetry.lock
+
+# Віртуальні середовища
+.venv/
+venv/
+env/
+__pypackages__/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Egg / dist
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Google ADK
+.adk/
+adk_sessions/

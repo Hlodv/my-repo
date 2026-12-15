@@ -44,7 +44,7 @@
   run: python -m pytest -v
 ```
 
-Результат запуску (скопіюйте зі сторінки запуску в Actions): << `Run Python` вивів `[60, 60, 60]`, усі кроки зелені >>
+Результат запуску: << ВІДПОВІСТИ: що вивів крок `Run Python` (потрібен скрін логу) >>
 
 ![Результат Python application](pictures/python_app.png)
 
@@ -66,6 +66,8 @@ on:
 
 Запуск: вкладка **Actions** → **Manual workflow** → **Run workflow** → ввести значення `name`.
 
+![Ручний запуск з параметром](pictures/manual_inputs.png)
+
 **Запуск за розкладом** (`schedule`). Обрали щосереди о 14:00:
 
 ```yaml
@@ -76,7 +78,7 @@ on:
 
 Розшифровка `0 14 * * 3`: хвилина `0`, година `14`, будь-який день місяця, будь-який місяць, день тижня `3` (середа). Час за UTC, тобто 14:00 UTC це 16:00 за київським часом узимку (UTC+2). Розклад перевіряли на [crontab.guru](https://crontab.guru/). Workflow за розкладом виконали один раз, щоб не витрачати безкоштовні хвилини, після чого рядок `schedule` можна видалити або закоментувати.
 
-Результат: << запуск виконано / дата і час запуску >>
+Результат: Workflow запустили один раз вручну (`workflow_dispatch`) 15.12.2026 о 10:49 UTC, щоб не витрачати безкоштовні хвилини. Розклад `0 14 * * 3` налаштований на щосереди о 14:00 UTC. У логу кроку `Print time` видно дату й час запуску.
 
 ![Запуск за розкладом](pictures/schedule.png)
 
@@ -140,21 +142,28 @@ name_two:
 Параметр `name` передається через змінну середовища `env`, а не вставляється прямо в `run`, бо так безпечніше: значення користувача не інтерпретується як частина команди.
 
 Перевірка двох сценаріїв:
-- `name = Executer` (за замовчуванням): крок `Send greeting` пропущено, виконано `Name was not passed`. << скріншот >>
-- `name = Ivan`: виконано `Send greeting`, у виводі `Hello Ivan`. << скріншот >>
 
-![Умови if](pictures/if_conditions.png)
+- `name = Executer` (за замовчуванням): крок `Send greeting` пропущено, виконано `Name was not passed`.
+
+![Умова if, ім'я за замовчуванням](pictures/if_conditions_1.png)
+
+- `name = Vitalik`: виконано `Send greeting`, у виводі `Hello Vitalik`, а `Name was not passed` пропущено.
+
+![Умова if, передано ім'я](pictures/if_conditions_2.png)
 
 ### 7. Баджі та статуси
 
-У вкладці **Actions** обрали Workflow, натиснули `...` → **Create status badge** та скопіювали Markdown-код. Вставили в першу стрічку `README.md`. Формат бейджа (підставте свій користувач і репозиторій):
+У вкладці **Actions** обрали Workflow, натиснули `...` → **Create status badge** та скопіювали Markdown-код. Вставили в першу стрічку `README.md`. Код бейджів для мого репозиторію `Hlodv/my-repo`:
 
 ```markdown
-[![Python application](https://github.com/USER/REPO/actions/workflows/python-app.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/python-app.yml)
-[![Manual workflow](https://github.com/USER/REPO/actions/workflows/manual.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/manual.yml)
+[![Manual workflow](https://github.com/Hlodv/my-repo/actions/workflows/manual.yml/badge.svg)](https://github.com/Hlodv/my-repo/actions/workflows/manual.yml)
+
+[![Python application](https://github.com/Hlodv/my-repo/actions/workflows/python-app.yml/badge.svg)](https://github.com/Hlodv/my-repo/actions/workflows/python-app.yml)
 ```
 
 Зелений бейдж означає, що останній запуск пройшов успішно, червоний означає помилку.
+
+![Бейджі в README](pictures/badges.png)
 
 ### 8. Інтеграція з Codecov (додатково)
 
@@ -177,17 +186,17 @@ name_two:
 3. Токен із Codecov додали в **Settings → Secrets and variables → Actions → New repository secret** під назвою `CODECOV_TOKEN`.
 4. Бадж покриття скопіювали з Codecov (**Settings → Badges & Graph**) та вставили в `README.md`.
 
-Результат: << кроки виконались / бадж показує N% >>
+Результат: << ВІДПОВІСТИ: кроки виконались / бадж показує N% >>
 
 ![Codecov](pictures/codecov.png)
 
 ## Висновок
 
 * ❓ **Що зроблено в роботі:** створили Workflow з шаблону Python application, змінили його для запуску власного коду і тестів усіх попередніх робіт, налаштували ручний запуск з параметром, запуск за розкладом (cron), створили три окремі Workflow, два завдання з залежністю `needs`, умови `if` для кроку та завдання, додали бейджі статусу та крок для Codecov.
-* ❓ **Чи досягнуто мети роботи:**  так 
+* ❓ **Чи досягнуто мети роботи:** << так / частково >>
 * ❓ **Які нові знання отримано:** структура файлу Workflow (`on`, `jobs`, `steps`), тригери `push`, `workflow_dispatch` і `schedule`, синтаксис cron, `working-directory`, `needs`, `if`, секрети репозиторію, бейджі статусу.
 * ❓ **Чи вдалось відповісти на всі питання задані в ході роботи:** << так >>
-* ❓ **Чи вдалося виконати всі завдання:** << так >>
-* ❓ **Чи виникли складності у виконанні завдання:** << ні >>
-* ❓ **Чи подобається такий формат здачі роботи (Feedback):** << так >>
-* ❓ **Побажання для покращення (Suggestions):** -
+* ❓ **Чи вдалося виконати всі завдання:** << так / які ні >>
+* ❓ **Чи виникли складності у виконанні завдання:** << своїми словами >>
+* ❓ **Чи подобається такий формат здачі роботи (Feedback):** << своїми словами >>
+* ❓ **Побажання для покращення (Suggestions):** << своїми словами >>

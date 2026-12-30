@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Акустична варта — моніторинг шуму</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+    <div class="brand"><strong>Акустична варта</strong><span>Тиша сьогодні — комфорт завтра</span></div>
+    <nav class="nav">
+      <a href="#hero" class="active">Головна</a>
+      <a href="#monitoring">Моніторинг</a>
+      <a href="#services">Послуги</a>
+      <a href="#order">Замовити</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <div class="hero__text">
+      <div class="sensor" aria-hidden="true"></div>
+      <h1>Професійний<br>акустичний моніторинг</h1>
+      <p class="lead" id="intro-note">Вимірюємо рівень шуму, аналізуємо дані та допомагаємо створювати тихі й комфортні міста.</p>
+      <p class="lead">Тимчасові датчики для житлових комплексів, офісів, підприємств і заходів.</p>
+      <a href="#order" class="button">Замовити дослідження</a>
+      </div>
+      <div class="hero__image"><img src="./assets/images/city.svg" alt="Акустичний датчик на тлі міста"></div>
+    </section>
+
+    <section id="monitoring">
+      <h2>Поточний моніторинг</h2>
+      <div class="monitoring-grid">
+        <div class="card stat"><span>Об’єкт</span><b>ЖК «Зелений»</b><small>Львів, вул. Лісова, 12</small></div>
+        <div class="card stat"><span>Середній рівень</span><b>54 дБ</b><small class="badge">Норма</small></div>
+        <div class="card stat"><span>Період вимірювань</span><b>08:00 – 18:00</b><small>Сьогодні</small></div>
+        <div class="card stat"><span>Кількість точок</span><b>6</b><small>Активні датчики</small></div>
+        <div class="card stat"><span>Статус</span><b>Вимірювання тривають</b><i class="dot" title="Онлайн"></i></div>
+      </div>
+    </section>
+
+    <section class="active-sensors">
+      <h2>Активні сенсори</h2>
+      <p>Відфільтруйте сенсори за районом і статусом.</p>
+      <div class="sensor-filters">
+        <label>Район
+          <select id="district-filter">
+            <option value="all">Усі райони</option>
+            <option value="Галицький">Галицький</option>
+            <option value="Франківський">Франківський</option>
+            <option value="Шевченківський">Шевченківський</option>
+            <option value="Сихівський">Сихівський</option>
+            <option value="Личаківський">Личаківський</option>
+            <option value="Залізничний">Залізничний</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="critical-filter"> Тільки критичні</label>
+      </div>
+      <div class="sensor-list"></div>
+    </section>
+
+    <section id="services">
+      <h2>Напрями роботи</h2>
+      <div class="services-grid">
+        <article class="card service"><h3>Житлові комплекси</h3><p>Моніторинг шуму у дворах та на прилеглих територіях.</p></article>
+        <article class="card service"><h3>Офісні центри</h3><p>Аналіз акустичного комфорту в робочих зонах.</p></article>
+        <article class="card service"><h3>Підприємства</h3><p>Вимірювання та оцінка виробничого шуму.</p></article>
+        <article class="card service"><h3>Масові заходи</h3><p>Контроль рівня шуму на концертах і фестивалях.</p></article>
+      </div>
+    </section>
+
+    <aside class="warning" id="warning">
+      <h2>Увага!</h2>
+      <p>На точці №4 (вул. Центральна) зафіксовано підвищений рівень шуму — 72 дБ. Дані передано на додатковий аналіз.</p>
+    </aside>
+
+    <section>
+      <h2>Останні вимірювання</h2>
+      <div class="table-wrapper">
+        <table>
+          <tr><th>Дата і час</th><th>Місце</th><th>Рівень шуму</th><th>Статус</th></tr>
+          <tr><td>29.12.2026 16:20</td><td>вул. Центральна</td><td class="bad">72 дБ</td><td class="bad">Перевищення</td></tr>
+          <tr><td>29.12.2026 13:45</td><td>ЖК «Зелений»</td><td>54 дБ</td><td class="ok">Норма</td></tr>
+          <tr><td>28.12.2026 11:10</td><td>Бізнес-центр «Парус»</td><td>60 дБ</td><td class="ok">Норма</td></tr>
+          <tr><td>27.12.2026 19:30</td><td>Міський парк</td><td>48 дБ</td><td class="ok">Норма</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="order">
+      <h2>Замовити дослідження</h2>
+      <p>Заповніть форму, і ми зв’яжемося з вами для уточнення деталей.</p>
+      <form class="form">
+        <div class="form__fields">
+          <label>Ім’я *<input type="text" name="name" placeholder="Ваше ім’я" required></label>
+          <label>Email *<input type="email" name="email" placeholder="example@email.com" required></label>
+          <label>Тип об’єкта *
+            <select name="type" required>
+              <option value="">Оберіть тип</option>
+              <option>Житловий комплекс</option>
+              <option>Офісний центр</option>
+              <option>Підприємство</option>
+              <option>Масовий захід</option>
+            </select>
+          </label>
+          <label>Бажаний період *<input type="text" name="period" placeholder="дд.мм.рррр – дд.мм.рррр" required></label>
+        </div>
+        <label class="form__description">Опис завдання<textarea name="description" placeholder="Опишіть ваше завдання..."></textarea></label>
+        <button type="submit" class="button">Надіслати заявку</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+    <div class="brand"><strong>Акустична варта</strong><span>Тиша сьогодні — комфорт завтра</span></div>
+    <nav class="footer__nav"><a href="#hero">Головна</a><a href="#monitoring">Моніторинг</a><a href="#services">Послуги</a><a href="#order">Замовити</a></nav>
+    <address>info@example.com<br>+38 (000) 000-00-00<br>м. Львів</address>
+    <p>© 2026 Акустична варта. Всі права захищені.</p>
+  </div>
+  </footer>
+</body>
+</html>

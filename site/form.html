@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запропонувати місто</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<p><strong>Мої 3 найкращі міста світу</strong></p>
+<nav><a href="index.html">Головна</a>
+<a href="city-lviv.html">Львів</a>
+<a href="city-paris.html">Париж</a>
+<a href="city-tokyo.html">Токіо</a>
+<a href="form.html" aria-current="page">Запропонувати місто</a></nav>
+</header>
+<main>
+<h1>Запропонувати місто для наступного рейтингу</h1>
+<form action="#" method="get">
+<p><label for="name">Ім’я:</label> <input type="text" id="name" name="name" required></p>
+<p><label for="email">Email:</label> <input type="email" id="email" name="email" required></p>
+<p><label for="city">Назва міста:</label> <input type="text" id="city" name="city" required></p>
+<p><label for="country">Країна:</label> <input type="text" id="country" name="country" required></p>
+<p><label for="type">Тип пропозиції:</label> <select id="type" name="type" required><option value="">Оберіть</option><option value="visited">Я там бував</option><option value="dream">Мрію відвідати</option></select></p>
+<p><label for="reason">Чому варто відвідати?</label><br><textarea id="reason" name="reason" rows="5" cols="40" required></textarea></p>
+<p><input type="checkbox" id="agree" name="agree" required> <label for="agree">Дозволяю використати пропозицію в блозі</label></p>
+<button type="submit">Надіслати</button>
+</form>
+</main>
+<footer><p>Автор: Віталій Глод, КН-41, 2026</p></footer>
+</body>
+</html>

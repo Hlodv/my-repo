@@ -1,0 +1,12 @@
+{
+  "name": "acoustic-watch",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0",
+    "typescript": "^5.4.0"
+  }
+}

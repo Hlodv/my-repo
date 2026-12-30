@@ -1,0 +1,38 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.container { @include m.container; }
+section { padding-block: v.$space-lg; }
+
+.header {
+  border-bottom: 1px solid v.$color-border;
+  &__inner {
+    @include m.flex(column);
+    padding-block: v.$space-md;
+    @include m.respond-to(v.$bp-tablet) { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-lg;
+  h1 { margin-bottom: v.$space-md; font-size: clamp(1.8rem, 5vw, 3rem); overflow-wrap: anywhere; }
+  &__text { min-width: 0; }
+  &__image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: right; border-radius: v.$radius; }
+  @include m.respond-to(v.$bp-tablet) { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+}
+.footer {
+  padding-block: v.$space-lg;
+  color: v.$color-white;
+  background: v.$color-footer;
+  p { color: inherit; font-size: 0.8rem; }
+  &__inner {
+    @include m.flex(column, v.$space-lg);
+    @include m.respond-to(v.$bp-tablet) { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  }
+  &__nav {
+    @include m.flex(column, v.$space-sm);
+    a { color: inherit; text-decoration: none; }
+    @include m.respond-to(v.$bp-tablet) { flex-direction: row; flex-wrap: wrap; gap: v.$space-md; }
+  }
+}

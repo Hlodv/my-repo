@@ -1,0 +1,94 @@
+/* Універсальний селектор */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Селектори елементів */
+body { max-width: 960px; margin: 0 auto; font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #17202b; background: #fff; }
+p { color: #4a5563; }
+
+/* Групування */
+h1, h2, h3 { line-height: 1.2; color: #111a2b; }
+h2 { font-size: 22px; margin-bottom: 12px; }
+section { padding: 18px 32px; }
+
+/* Шапка: display inline-block та block */
+.site-header { padding: 16px 32px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+.brand { display: inline-block; vertical-align: middle; }
+.brand strong { display: block; font-size: 19px; }
+.brand span { font-size: 12px; }
+nav { display: inline-block; float: right; padding-top: 10px; }
+nav a { display: inline; margin-left: 22px; padding-bottom: 6px; color: #17202b; font-size: 13px; text-decoration: none; }
+nav a.active, nav a:hover { color: #1e7d3c; border-bottom: 2px solid #1e7d3c; }
+
+/* Селектор id */
+#hero { position: relative; min-height: 300px; padding-top: 36px; background: linear-gradient(90deg, #e8f1f5 35%, transparent 60%), url("../images/city.svg") right center / cover no-repeat; }
+h1 { font-size: 36px; margin-bottom: 14px; }
+
+/* Конфлікт правил: p (0,0,1) < .lead (0,1,0) < #intro-note (1,0,0) */
+#intro-note { color: #17202b; font-weight: bold; }
+.lead { max-width: 360px; margin-bottom: 8px; color: #374151; }
+p.lead { font-size: 14px; }
+
+/* Декоративний датчик: position та transform */
+.sensor { position: absolute; top: 18px; right: 24px; width: 18px; height: 18px; border: 3px solid #1e7d3c; transform: rotate(45deg) scale(1.1); }
+
+/* Кнопка з transition */
+.button { display: inline-block; margin-top: 10px; padding: 11px 22px; font: bold 14px Arial, sans-serif; color: #fff; background: #1e7d3c; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background 0.3s, transform 0.3s; }
+.button:hover { background: #125528; transform: translateY(-2px); }
+
+/* Картки: спільний клас, inline-block, Box Model */
+.cards { font-size: 0; }
+.card { display: inline-block; vertical-align: top; margin-right: 1.5%; padding: 14px; font-size: 14px; background: #f3f6f9; border: 1px solid #e0e6ed; border-radius: 6px; transition: border-color 0.3s, transform 0.3s; }
+.card:last-child { margin-right: 0; }
+.card:hover { border-color: #1e7d3c; transform: translateY(-3px); }
+.stat { position: relative; width: 18.8%; height: 118px; }
+.stat span, .stat small { display: block; font-size: 12px; color: #5b6573; }
+.stat b { display: block; margin: 8px 0; font-size: 16px; line-height: 1.3; }
+.stat .badge { display: inline-block; padding: 2px 14px; color: #1e7d3c; background: #dcf2e2; border-radius: 3px; }
+.dot { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; background: #1e7d3c; border-radius: 50%; }
+.service { width: 23.875%; height: 126px; }
+.service h3 { font-size: 14px; margin-bottom: 8px; }
+.service p { font-size: 12px; }
+
+/* Попередження */
+.warning { position: relative; margin: 8px 32px; padding: 16px 20px; background: #fde8e8; border: 1px solid #efa3a3; border-radius: 6px; }
+#warning h2 { margin-bottom: 4px; color: #c62828; }
+
+/* Таблиця */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: left; border: 1px solid #dde3ea; }
+th { background: #e9eef4; }
+.bad { color: #c62828; }
+.ok { color: #1e7d3c; }
+
+/* Форма */
+form { margin-top: 14px; }
+.fields, .description { display: inline-block; vertical-align: top; }
+.fields { width: 66%; }
+.fields label { display: inline-block; width: 48%; margin: 0 1.5% 12px 0; }
+.description { width: 33%; }
+label { font-size: 12px; font-weight: bold; }
+input, select, textarea { display: block; width: 100%; height: 36px; margin-top: 4px; padding: 6px 10px; font: 13px Arial, sans-serif; background: #fff; }
+textarea { height: 98px; resize: vertical; }
+/* Селектори атрибутів */
+input[type="text"], input[type="email"], select[name], textarea[name] { border: 1px solid #cbd3dc; border-radius: 4px; }
+form .button { display: block; margin-top: 0; }
+
+/* Підвал */
+footer { margin-top: 16px; padding: 22px 32px; background: #24313f; color: #fff; }
+footer .brand { width: 40%; }
+address { display: inline-block; vertical-align: middle; font-style: normal; font-size: 13px; }
+footer p { margin-top: 12px; color: #b8c2cd; font-size: 12px; text-align: right; }
+
+/* Мобільні екрани */
+@media (max-width: 700px) {
+  section, .site-header, footer { padding-left: 16px; padding-right: 16px; }
+  nav { float: none; display: block; }
+  nav a { margin: 0 12px 0 0; }
+  #hero { background-position: 80% center; background-color: #e8f1f5; }
+  .lead, h1 { position: relative; text-shadow: 0 0 8px #fff; }
+  h1 { font-size: 28px; }
+  .stat, .service, .fields, .description { width: 100%; height: auto; margin: 0 0 10px; }
+  .fields label { width: 100%; }
+  .warning { margin: 8px 16px; }
+}
